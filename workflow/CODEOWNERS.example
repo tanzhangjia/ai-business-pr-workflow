@@ -1,0 +1,17 @@
+# ============================================================
+# CODEOWNERS — 按路径落实责任边界 / Enforce responsibility by path
+# ============================================================
+# 复制为 .github/CODEOWNERS。业务逻辑层由业务侧名义负责，
+# 基础设施层由开发侧负责。合并强制要求 Code Owner 评审。
+# Copy to .github/CODEOWNERS. Review from code owners is enforced.
+
+# 业务逻辑层 / Business logic layer
+billing/            @business-team @backend-team
+rules/              @business-team
+reports/            @business-team
+
+# 基础设施层 / Infrastructure layer (dev-owned)
+core/               @backend-team
+infra/              @backend-team
+db/                 @backend-team
+middleware/         @backend-team

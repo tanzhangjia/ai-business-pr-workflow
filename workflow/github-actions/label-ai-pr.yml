@@ -1,0 +1,38 @@
+# ============================================================
+# 自动标记 AI 生成的 PR / Auto-label AI-generated PRs
+# 通过检测提交作者是否为 AI 助手（可选）→ 打上 ai-generated label
+# Detects AI author on commits (optional) → applies ai-generated label
+# Place in .github/workflows/label-ai-pr.yml
+# ============================================================
+name: label-ai-pr
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check commit authors for AI markers
+        id: check
+        run: |
+          # 匹配常见的 AI 提交作者名 / Regex for common AI author names
+          AI_PATTERNS='assistant|copilot|claude|gpt|aider|cursor'
+          if git log --format='%an' "${{ github.event.pull_request.head.sha }}" -1 | grep -iE "$AI_PATTERNS"; then
+            echo "IS_AI=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "IS_AI=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Apply ai-generated label
+        if: steps.check.outputs.IS_AI == 'true'
+        uses: actions-ecosystem/action-add-labels@v1
+        with:
+          labels: ai-generated

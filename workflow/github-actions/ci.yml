@@ -1,0 +1,22 @@
+# ============================================================
+# 基础 CI — 至少跑一次测试，作为保护分支的强制状态检查
+# Place in .github/workflows/ci.yml (in YOUR repo)
+# ============================================================
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run checks
+        run: |
+          echo "👉 替换为你的真实测试/lint 命令 → replace with your real test/lint commands"
+          # npm ci && npm run lint && npm test
+          # python -m pytest
+          # go test ./...
