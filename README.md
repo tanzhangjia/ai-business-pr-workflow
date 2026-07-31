@@ -48,7 +48,7 @@ Instead of translating natural-language requirements into code (high ambiguity, 
 
 ### License
 
-MIT
+[MIT](LICENSE) · [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · Copyright (c) 2026 [tanzhangjia](https://github.com/tanzhangjia)
 
 ---
 
@@ -96,4 +96,4 @@ MIT
 
 ### License
 
-MIT
+[MIT](LICENSE) · [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · Copyright (c) 2026 [tanzhangjia](https://github.com/tanzhangjia)
